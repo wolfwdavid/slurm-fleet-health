@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-16T21:15:23Z",
+  "exporter_metric_lines": 26,
+  "prometheus_targets_up": 1,
+  "prometheus_alert_rules_loaded": 5,
+  "alerts_that_fired_in_last_hour": [
+    "FleetDrainRateHigh",
+    "NodeDrainedByAgent"
+  ],
+  "agent_actions_seen_by_prometheus": {
+    "drain": 14,
+    "resume": 14,
+    "requeue": 14,
+    "blocked": 1
+  },
+  "grafana_database": "ok",
+  "grafana_dashboard_panels": 7,
+  "series_returned_through_grafana_datasource": 4
+}

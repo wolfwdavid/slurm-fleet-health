@@ -1,0 +1,58 @@
+{
+  "uid": "fleet-health",
+  "title": "Fleet health (simulated GPU nodes)",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {"from": "now-30m", "to": "now"},
+  "panels": [
+    {
+      "id": 1, "type": "state-timeline", "title": "Node severity (0 OK, 1 warn, 2 degraded, 3 fatal)",
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "fh-prometheus"},
+      "targets": [{"expr": "fh_node_severity", "legendFormat": "{{node}}", "refId": "A"}],
+      "fieldConfig": {"defaults": {"min": 0, "max": 3, "thresholds": {"mode": "absolute", "steps": [
+        {"color": "green", "value": null}, {"color": "yellow", "value": 1},
+        {"color": "orange", "value": 2}, {"color": "red", "value": 3}]},
+        "color": {"mode": "thresholds"}}, "overrides": []}
+    },
+    {
+      "id": 2, "type": "state-timeline", "title": "Drained by agent",
+      "gridPos": {"x": 0, "y": 7, "w": 24, "h": 6},
+      "datasource": {"type": "prometheus", "uid": "fh-prometheus"},
+      "targets": [{"expr": "fh_node_drained_by_agent", "legendFormat": "{{node}}", "refId": "A"}],
+      "fieldConfig": {"defaults": {"thresholds": {"mode": "absolute", "steps": [
+        {"color": "green", "value": null}, {"color": "red", "value": 1}]},
+        "color": {"mode": "thresholds"}}, "overrides": []}
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "Agent actions (cumulative)",
+      "gridPos": {"x": 0, "y": 13, "w": 12, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "fh-prometheus"},
+      "targets": [{"expr": "fh_agent_actions_total", "legendFormat": "{{action}}", "refId": "A"}]
+    },
+    {
+      "id": 4, "type": "timeseries", "title": "Hottest GPU per node (C)",
+      "gridPos": {"x": 12, "y": 13, "w": 12, "h": 7},
+      "datasource": {"type": "prometheus", "uid": "fh-prometheus"},
+      "targets": [{"expr": "fh_node_gpu_temp_max_celsius", "legendFormat": "{{node}}", "refId": "A"}]
+    },
+    {
+      "id": 5, "type": "stat", "title": "Nodes available to the scheduler",
+      "gridPos": {"x": 0, "y": 20, "w": 8, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "fh-prometheus"},
+      "targets": [{"expr": "count(fh_node_drained_by_agent == 0)", "refId": "A"}]
+    },
+    {
+      "id": 6, "type": "stat", "title": "Drains blocked by budget",
+      "gridPos": {"x": 8, "y": 20, "w": 8, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "fh-prometheus"},
+      "targets": [{"expr": "sum(fh_node_drain_blocked)", "refId": "A"}]
+    },
+    {
+      "id": 7, "type": "stat", "title": "Seconds since last agent poll",
+      "gridPos": {"x": 16, "y": 20, "w": 8, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "fh-prometheus"},
+      "targets": [{"expr": "time() - fh_agent_last_poll_timestamp_seconds", "refId": "A"}]
+    }
+  ]
+}

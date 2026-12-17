@@ -1,0 +1,62 @@
+{"round": 1, "scenario": "Xid 79, GPU off the bus", "node": "c1", "expect_drain": true, "expect_requeue": true, "jobs_running_on_node": 2, "drained": true, "detect_to_drain_s": 0.64, "drain_reason": "fh-agent: Xid 79 (GPU fallen off the bus)", "jobs_requeued": 2, "clear_to_resume_s": 5.82, "passed": true}
+{"round": 1, "scenario": "Over-temperature, one reading", "node": "c2", "expect_drain": false, "expect_requeue": false, "jobs_running_on_node": 2, "drained": false, "jobs_requeued": 0, "passed": true}
+{"round": 1, "scenario": "Double-bit ECC error", "node": "c3", "expect_drain": true, "expect_requeue": true, "jobs_running_on_node": 2, "drained": true, "detect_to_drain_s": 1.27, "drain_reason": "fh-agent: 1 uncorrectable ECC error(s)", "jobs_requeued": 2, "clear_to_resume_s": 6.15, "passed": true}
+{"round": 1, "scenario": "Single link flap", "node": "c4", "expect_drain": false, "expect_requeue": false, "jobs_running_on_node": 2, "drained": false, "jobs_requeued": 0, "passed": true}
+{"round": 1, "scenario": "Over-temperature, sustained", "node": "c1", "expect_drain": true, "expect_requeue": false, "jobs_running_on_node": 2, "drained": true, "detect_to_drain_s": 5.83, "drain_reason": "fh-agent: GPU temperature 97C", "jobs_requeued": 0, "clear_to_resume_s": 5.9, "passed": true}
+{"round": 1, "scenario": "Xid 31, application fault", "node": "c2", "expect_drain": false, "expect_requeue": false, "jobs_running_on_node": 2, "drained": false, "jobs_requeued": 0, "passed": true}
+{"round": 1, "scenario": "Corrected ECC errors", "node": "c3", "expect_drain": false, "expect_requeue": false, "jobs_running_on_node": 2, "drained": false, "jobs_requeued": 0, "passed": true}
+{"round": 1, "scenario": "Link flapping", "node": "c4", "expect_drain": true, "expect_requeue": false, "jobs_running_on_node": 2, "drained": true, "detect_to_drain_s": 4.43, "drain_reason": "fh-agent: InfiniBand link flapping (4 recent flaps)", "jobs_requeued": 0, "clear_to_resume_s": 15.86, "passed": true}
+{"round": 2, "scenario": "Xid 79, GPU off the bus", "node": "c2", "expect_drain": true, "expect_requeue": true, "jobs_running_on_node": 2, "drained": true, "detect_to_drain_s": 2.1, "drain_reason": "fh-agent: Xid 79 (GPU fallen off the bus)", "jobs_requeued": 2, "clear_to_resume_s": 5.73, "passed": true}
+{"round": 2, "scenario": "Over-temperature, one reading", "node": "c3", "expect_drain": false, "expect_requeue": false, "jobs_running_on_node": 2, "drained": false, "jobs_requeued": 0, "passed": true}
+{"round": 2, "scenario": "Double-bit ECC error", "node": "c4", "expect_drain": true, "expect_requeue": true, "jobs_running_on_node": 2, "drained": true, "detect_to_drain_s": 0.62, "drain_reason": "fh-agent: 1 uncorrectable ECC error(s)", "jobs_requeued": 2, "clear_to_resume_s": 5.85, "passed": true}
+{"round": 2, "scenario": "Single link flap", "node": "c1", "expect_drain": false, "expect_requeue": false, "jobs_running_on_node": 2, "drained": false, "jobs_requeued": 0, "passed": true}
+{"round": 2, "scenario": "Over-temperature, sustained", "node": "c2", "expect_drain": true, "expect_requeue": false, "jobs_running_on_node": 2, "drained": true, "detect_to_drain_s": 5.28, "drain_reason": "fh-agent: GPU temperature 97C", "jobs_requeued": 0, "clear_to_resume_s": 5.59, "passed": true}
+{"round": 2, "scenario": "Xid 31, application fault", "node": "c3", "expect_drain": false, "expect_requeue": false, "jobs_running_on_node": 1, "drained": false, "jobs_requeued": 0, "passed": true}
+{"round": 2, "scenario": "Corrected ECC errors", "node": "c4", "expect_drain": false, "expect_requeue": false, "jobs_running_on_node": 2, "drained": false, "jobs_requeued": 0, "passed": true}
+{"round": 2, "scenario": "Link flapping", "node": "c1", "expect_drain": true, "expect_requeue": false, "jobs_running_on_node": 1, "drained": true, "detect_to_drain_s": 4.67, "drain_reason": "fh-agent: InfiniBand link flapping (4 recent flaps)", "jobs_requeued": 0, "clear_to_resume_s": 15.45, "passed": true}
+{"round": 3, "scenario": "Xid 79, GPU off the bus", "node": "c3", "expect_drain": true, "expect_requeue": true, "jobs_running_on_node": 2, "drained": true, "detect_to_drain_s": 0.4, "drain_reason": "fh-agent: Xid 79 (GPU fallen off the bus)", "jobs_requeued": 2, "clear_to_resume_s": 5.58, "passed": true}
+{"round": 3, "scenario": "Over-temperature, one reading", "node": "c4", "expect_drain": false, "expect_requeue": false, "jobs_running_on_node": 2, "drained": false, "jobs_requeued": 0, "passed": true}
+{"round": 3, "scenario": "Double-bit ECC error", "node": "c1", "expect_drain": true, "expect_requeue": true, "jobs_running_on_node": 1, "drained": true, "detect_to_drain_s": 2.0, "drain_reason": "fh-agent: 1 uncorrectable ECC error(s)", "jobs_requeued": 1, "clear_to_resume_s": 6.13, "passed": true}
+{"round": 3, "scenario": "Single link flap", "node": "c2", "expect_drain": false, "expect_requeue": false, "jobs_running_on_node": 2, "drained": false, "jobs_requeued": 0, "passed": true}
+{"round": 3, "scenario": "Over-temperature, sustained", "node": "c3", "expect_drain": true, "expect_requeue": false, "jobs_running_on_node": 2, "drained": true, "detect_to_drain_s": 4.44, "drain_reason": "fh-agent: GPU temperature 97C", "jobs_requeued": 0, "clear_to_resume_s": 5.67, "passed": true}
+{"round": 3, "scenario": "Xid 31, application fault", "node": "c4", "expect_drain": false, "expect_requeue": false, "jobs_running_on_node": 2, "drained": false, "jobs_requeued": 0, "passed": true}
+{"round": 3, "scenario": "Corrected ECC errors", "node": "c1", "expect_drain": false, "expect_requeue": false, "jobs_running_on_node": 2, "drained": false, "jobs_requeued": 0, "passed": true}
+{"round": 3, "scenario": "Link flapping", "node": "c2", "expect_drain": true, "expect_requeue": false, "jobs_running_on_node": 2, "drained": true, "detect_to_drain_s": 5.26, "drain_reason": "fh-agent: InfiniBand link flapping (4 recent flaps)", "jobs_requeued": 0, "clear_to_resume_s": 15.95, "passed": true}
+{"nodes_faulted": 3, "nodes_drained": 2, "nodes_blocked": 1, "all_resumed": true, "passed": true}
+{
+  "scenarios_run": 24,
+  "scenarios_passed": 24,
+  "drains_expected": 12,
+  "drains_observed": 12,
+  "missed_drains": 0,
+  "no_drain_expected": 12,
+  "false_drains": 0,
+  "agent_drain_actions": 14,
+  "expected_drain_actions": 14,
+  "detect_to_drain_s_immediate": {
+    "n": 6,
+    "min": 0.4,
+    "median": 0.96,
+    "max": 2.1
+  },
+  "detect_to_drain_s_after_hysteresis": {
+    "n": 6,
+    "min": 4.43,
+    "median": 4.96,
+    "max": 5.83
+  },
+  "clear_to_resume_s": {
+    "n": 12,
+    "min": 5.58,
+    "median": 5.88,
+    "max": 15.95
+  },
+  "jobs_submitted": 57,
+  "jobs_completed_all_steps": 57,
+  "jobs_requeued_by_agent": 13,
+  "jobs_requeued_in_fault_scenarios": 10,
+  "requeued_jobs_completed": 13,
+  "requeued_jobs_resumed_from_checkpoint": 9,
+  "queue_drained_before_timeout": true,
+  "duration_s": 379
+}

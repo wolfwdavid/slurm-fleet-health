@@ -1,0 +1,15 @@
+{
+  "training_tokens": 2.0e12,
+  "deadline_days": 30,
+  "tokens_per_gpu_second": 6000,
+  "gpus_per_node": 8,
+  "scaling_efficiency_per_doubling": 0.95,
+  "node_mtbf_days": 60,
+  "node_repair_days": 3,
+  "checkpoint_write_s": 120,
+  "restart_overhead_s": 600,
+  "dev_gpus": 16,
+  "ib_ports_per_node": 4,
+  "ib_switch_ports": 40,
+  "spare_confidence": 0.95
+}

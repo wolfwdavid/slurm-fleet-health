@@ -1,0 +1,64 @@
+name: mistral-fh
+
+x-node: &node
+  image: mistral-fh-slurm
+  command: node
+  privileged: true
+  init: true
+  depends_on: [ctl]
+  volumes:
+    - fh:/fh
+
+services:
+  ctl:
+    image: mistral-fh-slurm
+    build: ./docker
+    container_name: mistral-fh-ctl
+    hostname: ctl
+    command: ctl
+    working_dir: /repo
+    volumes:
+      - fh:/fh
+      - .:/repo
+
+  c1: {<<: *node, container_name: mistral-fh-c1, hostname: c1}
+  c2: {<<: *node, container_name: mistral-fh-c2, hostname: c2}
+  c3: {<<: *node, container_name: mistral-fh-c3, hostname: c3}
+  c4: {<<: *node, container_name: mistral-fh-c4, hostname: c4}
+
+  agent:
+    image: mistral-fh-slurm
+    container_name: mistral-fh-agent
+    hostname: agent
+    depends_on: [ctl]
+    working_dir: /repo
+    command: [python3, -u, -m, fleet_health.agent]
+    ports:
+      - "127.0.0.1:18101:9101"
+    volumes:
+      - fh:/fh
+      - .:/repo:ro
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: mistral-fh-prometheus
+    ports:
+      - "127.0.0.1:18190:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: mistral-fh-grafana
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    ports:
+      - "127.0.0.1:18130:3000"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+volumes:
+  fh: {}

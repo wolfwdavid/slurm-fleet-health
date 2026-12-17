@@ -1,0 +1,31 @@
+groups:
+  - name: fleet-health
+    rules:
+      - alert: FleetHealthAgentStalled
+        expr: time() - fh_agent_last_poll_timestamp_seconds > 30 or absent(fh_agent_last_poll_timestamp_seconds)
+        for: 30s
+        labels: {severity: page}
+        annotations:
+          summary: The health agent has stopped polling; faulty nodes are no longer drained.
+      - alert: NodeDrainedByAgent
+        expr: fh_node_drained_by_agent == 1
+        labels: {severity: ticket}
+        annotations:
+          summary: "{{ $labels.node }} was drained by the health agent; see the Slurm node reason."
+      - alert: NodeFaultNotDrained
+        expr: fh_node_drain_blocked == 1
+        for: 10s
+        labels: {severity: page}
+        annotations:
+          summary: "{{ $labels.node }} has a draining fault but the drain budget is used up; a human must decide."
+      - alert: NodeTelemetryMissing
+        expr: fh_node_telemetry_ok == 0
+        for: 1m
+        labels: {severity: ticket}
+        annotations:
+          summary: "{{ $labels.node }} reports no telemetry; its health is unknown, not good."
+      - alert: FleetDrainRateHigh
+        expr: increase(fh_agent_actions_total{action="drain"}[10m]) > 3
+        labels: {severity: page}
+        annotations:
+          summary: More than three automated drains in ten minutes; suspect a shared cause (cooling, fabric, bad telemetry).

@@ -1,0 +1,114 @@
+{
+  "assumptions": {
+    "training_tokens": 2000000000000.0,
+    "deadline_days": 30,
+    "tokens_per_gpu_second": 6000,
+    "gpus_per_node": 8,
+    "scaling_efficiency_per_doubling": 0.95,
+    "node_mtbf_days": 60,
+    "node_repair_days": 3,
+    "checkpoint_write_s": 120,
+    "restart_overhead_s": 600,
+    "dev_gpus": 16,
+    "ib_ports_per_node": 4,
+    "ib_switch_ports": 40,
+    "spare_confidence": 0.95
+  },
+  "chosen": {
+    "nodes": 21,
+    "gpus": 168,
+    "scaling_efficiency": 0.798,
+    "job_mtbf_hours": 68.6,
+    "checkpoint_interval_min": 128,
+    "waste_percent": 3.4,
+    "wall_days": 29.8,
+    "expected_interruptions": 10.4,
+    "gpu_hours": 120024
+  },
+  "candidates": [
+    {
+      "nodes": 10,
+      "gpus": 80,
+      "scaling_efficiency": 0.843,
+      "job_mtbf_hours": 144.0,
+      "checkpoint_interval_min": 186,
+      "waste_percent": 2.3,
+      "wall_days": 58.5,
+      "expected_interruptions": 9.8,
+      "gpu_hours": 112341
+    },
+    {
+      "nodes": 19,
+      "gpus": 152,
+      "scaling_efficiency": 0.804,
+      "job_mtbf_hours": 75.8,
+      "checkpoint_interval_min": 135,
+      "waste_percent": 3.2,
+      "wall_days": 32.6,
+      "expected_interruptions": 10.3,
+      "gpu_hours": 118923
+    },
+    {
+      "nodes": 21,
+      "gpus": 168,
+      "scaling_efficiency": 0.798,
+      "job_mtbf_hours": 68.6,
+      "checkpoint_interval_min": 128,
+      "waste_percent": 3.4,
+      "wall_days": 29.8,
+      "expected_interruptions": 10.4,
+      "gpu_hours": 120024
+    },
+    {
+      "nodes": 25,
+      "gpus": 200,
+      "scaling_efficiency": 0.788,
+      "job_mtbf_hours": 57.6,
+      "checkpoint_interval_min": 118,
+      "waste_percent": 3.7,
+      "wall_days": 25.4,
+      "expected_interruptions": 10.6,
+      "gpu_hours": 122000
+    },
+    {
+      "nodes": 42,
+      "gpus": 336,
+      "scaling_efficiency": 0.758,
+      "job_mtbf_hours": 34.3,
+      "checkpoint_interval_min": 91,
+      "waste_percent": 4.9,
+      "wall_days": 15.9,
+      "expected_interruptions": 11.1,
+      "gpu_hours": 128380
+    }
+  ],
+  "spare_nodes": 3,
+  "dev_nodes": 2,
+  "total_nodes": 26,
+  "total_gpus": 208,
+  "fabric": {
+    "endpoints": 104,
+    "leaf_switches": 6,
+    "spine_switches": 3,
+    "leaf_spine_cables": 120,
+    "max_endpoints": 800
+  },
+  "sensitivity": [
+    {
+      "change": "Throughput per GPU 20% lower than assumed",
+      "training_nodes": 27
+    },
+    {
+      "change": "Scaling efficiency 0.90 per doubling",
+      "training_nodes": 28
+    },
+    {
+      "change": "Node MTBF halved",
+      "training_nodes": 22
+    },
+    {
+      "change": "Deadline one third shorter",
+      "training_nodes": 33
+    }
+  ]
+}
